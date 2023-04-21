@@ -1,0 +1,158 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap");
+
+.prompt {
+  z-index: 5;
+  outline: none;
+  font-family: "Poppins", sans-serif;
+}
+
+.relative {
+  z-index: 5;
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+}
+
+.color-palette {
+  display: flex;
+  z-index: 5;
+
+  background-color: white;
+  padding: 20px;
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+}
+
+.color-palette > p {
+  z-index: 5;
+
+  cursor: pointer;
+}
+
+.color-palette > p:nth-child(1) {
+  background-color: red;
+  z-index: 5;
+  height: 20px;
+  border-radius: 100%;
+  width: 20px;
+}
+
+.color-palette > p:nth-child(2) {
+  margin-left: 8px;
+  background-color: rgb(57, 57, 247);
+  z-index: 5;
+  height: 20px;
+  border-radius: 100%;
+
+  width: 20px;
+}
+
+.color-palette > p:nth-child(3) {
+  margin-left: 8px;
+  background-color: black;
+  z-index: 5;
+  height: 20px;
+  border-radius: 100%;
+  width: 20px;
+}
+
+.color-palette > p:nth-child(4) {
+  margin-left: 8px;
+  background-color: green;
+  z-index: 5;
+  height: 20px;
+  border-radius: 100%;
+  width: 20px;
+}
+
+.gen-btn {
+  font-family: "Poppins", sans-serif;
+  background-color: black;
+  z-index: 5;
+  color: white;
+  border-bottom-right-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.download-btn {
+  font-family: "Poppins", sans-serif;
+  background-color: rgb(39, 39, 39);
+  padding: 10px;
+  z-index: 5;
+  color: white;
+  border-radius: 5px;
+  transition: all 0.15s ease;
+}
+
+.download-btn:hover {
+  z-index: 5;
+  transform: scale(1.1);
+}
+
+.download-btn:active {
+  z-index: 5;
+  transform: scale(1);
+}
+
+span {
+  z-index: 5;
+  text-align: center;
+}
+
+.project-desc {
+  z-index: 5;
+  font-family: "Poppins", sans-serif;
+  font-size: 18px;
+}
+
+.relative {
+  z-index: 5;
+  font-family: "Poppins", sans-serif;
+}
+
+.project-name,
+.result {
+  position: relative;
+  z-index: 5;
+  font-family: "Montserrat", sans-serif;
+}
+
+.result {
+  z-index: 5;
+  font-size: 32px;
+}
+.label {
+  z-index: 6;
+  position: absolute;
+  background-color: rgba(255, 255, 255, 0.793);
+  backdrop-filter: blur(5px);
+  padding: 5px;
+  padding-left: 10px;
+  padding-right: 10px;
+  border-top-right-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+
+.label1 {
+  z-index: 6;
+  position: absolute;
+  color: white;
+  background-color: rgba(50, 50, 50, 0.754);
+  padding: 5px;
+  padding-left: 15px;
+  backdrop-filter: blur(5px);
+  padding-right: 15px;
+  border-top-right-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+
+.art-img {
+  z-index: 5;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.art-img:hover {
+  z-index: 5;
+  transform: scale(0.96);
+}
