@@ -194,10 +194,6 @@ h1 {
   border-radius: 100%;
 }
 
-.member:hover {
-  transform: scale(1.08);
-}
-
 .up-arrow {
   cursor: pointer;
   height: 50px;
@@ -257,4 +253,20 @@ h1 {
   background-color: rgba(255, 0, 0, 0.543);
   border-bottom-left-radius: 6px;
   border-bottom-right-radius: 6px;
+}
+
+/* ANIMATION SECTION */
+
+.navbar, .team>p {
+  animation: fadein 0.3s ease;
+}
+
+@keyframes fadein {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
 }

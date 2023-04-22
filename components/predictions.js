@@ -22,7 +22,7 @@ export default function Predictions({ predictions, submissionCount }) {
 
   return (
     <section className="w-full my-20">
-      <h2 className="text-center text-3xl font-bold m-6 result">Results</h2>
+      <h2 className="text-center text-3xl font-bold m-6 result">Output</h2>
 
       {submissionCount > Object.keys(predictions).length && (
         <div className="pb-10 mx-auto w-full text-center">
@@ -139,7 +139,7 @@ export function Prediction({ prediction = false }) {
         &ldquo;{prediction.input.prompt}&rdquo;
       </div> */}
       <div className="text-center py-2 my-8">
-        <button className="download-btn" onClick={handleDownload}>
+        <button className="download-btn shadow-xl" onClick={handleDownload}>
           Download & Save
         </button>
       </div>

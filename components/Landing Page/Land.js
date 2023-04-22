@@ -2,7 +2,7 @@ import { React, useState, useEffect } from "react";
 import { Link } from "react-scroll";
 import { ArrowUp as UpArrow } from "lucide-react";
 import app from "../Firebase";
-import { GoogleAuthProvider,signInWithPopup } from "firebase/auth";
+import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { getAuth } from "firebase/auth";
 
 const auth = getAuth(app);
@@ -11,6 +11,7 @@ const provider = new GoogleAuthProvider();
 
 function Land() {
   const [showUpArrow, setShowUpArrow] = useState(false);
+  const [showTeam, setshowTeam] = useState(false);
 
   const GoogleAuth = async () => {
     signInWithPopup(auth, provider)
@@ -29,10 +30,21 @@ function Land() {
     }
   };
 
+  const handleScroll2 = () => {
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    if (scrollTop > 120) {
+      setshowTeam(true);
+    } else {
+      setshowTeam(false);
+    }
+  };
+
   useEffect(() => {
     window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll2);
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("scroll", handleScroll2);
     };
   }, []);
 
@@ -87,7 +99,7 @@ function Land() {
           </p>
           <p>
             <Link
-              to="team-members"
+              to="team"
               smooth={true}
               duration={800}
               offset={-50} // Adjust the offset based on your layout
@@ -99,23 +111,25 @@ function Land() {
       </div>
       <div className="main-body">
         <div className="content-body">
-          <div className="left-body">
+          <div className="left-body animate__animated animate__fadeInLeft">
             <p className="first-data">Unleash your creativity with Sketch.AI</p>
             <p className="second-data mt-5">
               Empower Your Imagination with Sketch AI: Create One-of-a-Kind
               Artworks as Your Sketches Come to Life through AI-Generated
               Masterpieces!
             </p>
-            <button className="try-btn mt-8 shadow-xl" onClick={GoogleAuth}>Try It for free</button>
+            <button className="try-btn mt-8 shadow-xl" onClick={GoogleAuth}>
+              Try It for free
+            </button>
           </div>
-          <div className="right-body">
+          <div className="right-body animate__animated animate__fadeInRight">
             <img className="right-img" src="/sample.png" alt="" />
           </div>
         </div>
       </div>
       <div className="services-data">
         <div className="services-section">
-          <div className="first-one shadow-lg">
+          <div className="first-one shadow-lg animate__animated animate__fadeInLeft">
             <img
               className="service-img"
               src="/Artistic Inspiration.png"
@@ -129,7 +143,7 @@ function Land() {
               perspectives, styles, and possibilities for further exploration.
             </p>
           </div>
-          <div className="second-one shadow-lg">
+          <div className="second-one shadow-lg animate__animated animate__zoomIn">
             <img
               className="service-img"
               src="/Marketing and Branding.png"
@@ -144,7 +158,7 @@ function Land() {
               posts, and other marketing collateral.
             </p>
           </div>
-          <div className="third-one shadow-lg">
+          <div className="third-one shadow-lg animate__animated animate__fadeInRight">
             <img
               className="service-img"
               src="/Concept Visualization.png"
@@ -161,10 +175,13 @@ function Land() {
           </div>
         </div>
       </div>
-      <div className="team">
+      <div
+        className="team"
+        
+      >
         <p>Team Members</p>
-        <div className="team-members">
-          <div className="member-one member shadow-lg">
+        <div className="team-members" style={showTeam ? { display: "flex" } : { display: "none" }}>
+          <div className="member-one member shadow-lg animate__animated animate__fadeInUp">
             <img src="/me.png" alt="Shubhojeet Bera" className="mem1-img" />
 
             <p className="mem-name">Shubhojeet Bera</p>
@@ -173,7 +190,7 @@ function Land() {
               to the app.
             </p>
           </div>
-          <div className="member-two member shadow-lg">
+          <div className="member-two member shadow-lg animate__animated animate__fadeInUp">
             <img
               src="/vivekanand.png"
               alt="Shubhojeet Bera"
@@ -185,7 +202,7 @@ function Land() {
               model.
             </p>
           </div>
-          <div className="member-three member shadow-lg">
+          <div className="member-three member shadow-lg animate__animated animate__fadeInUp">
             <img src="/shweta.png" alt="Shubhojeet Bera" className="mem3-img" />
             <p className="mem-name">Shweta Yadav</p>
             <p className="mem-role">
