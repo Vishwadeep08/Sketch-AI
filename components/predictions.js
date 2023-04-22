@@ -79,6 +79,7 @@ export function Prediction({ prediction = false }) {
       await addDoc(collection(db, "Users"), {
         name: user.displayName,
         mail: user.email,
+        prompt:prediction.input.prompt,
         GeneratedImage: imageUrl,
       });
     } catch (e) {
