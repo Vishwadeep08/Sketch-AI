@@ -27,6 +27,29 @@ h1 {
   justify-content: space-evenly;
 }
 
+.nav-left > p {
+  display: inline-block;
+  position: relative;
+}
+
+.nav-left > p::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #00000088;
+  transform-origin: bottom right;
+  transition: transform 0.25s ease-out;
+}
+
+.nav-left > p:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
 .content-body,
 .right-body,
 .services-section,
