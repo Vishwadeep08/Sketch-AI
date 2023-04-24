@@ -31,6 +31,9 @@ export default async function handler(req) {
   const prediction = await replicate.predictions.create({
     version: "d55b9f2dcfb156089686b8f767776d5b61b007187a4e1e611881818098100fbb",
     input,
+    a_prompt: "Best quality, extremely detailed",
+    n_prompt:
+      "Longbody, lowres, bad anatomy, bad hands, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality",
     webhook: `${WEBHOOK_HOST}/api/replicate-webhook`,
     webhook_events_filter: ["start", "completed"],
   });
