@@ -153,20 +153,19 @@ export default function Home() {
         }}
         className="my-account"
       >
-        <img
-          src={
-            user && user.photoURL
-              ? user.photoURL.replace(/^http:\/\//i, "https://") //replaces the http with https
-              : "/default.png"
-          }
-          alt="my-account"
-        />
+        <img src="/default.png" alt="my-account" />
         <div
           className="options"
           style={visible ? { display: "block" } : { display: "none" }}
         >
           <p className="username">{user.displayName}</p>
-          <p onClick={LogOut} className="sign-out">
+          <p
+            onClick={() => {
+              LogOut();
+              window.location.reload();
+            }}
+            className="sign-out"
+          >
             Log Out
           </p>
         </div>
